@@ -37,4 +37,12 @@ public class PaymentCreatedConsumer {
 		log.info("Offset Committed Sucessfully");
 	
 	}
+	
+	@KafkaListener(topics = KafkaTopics.PAYMENT_CREATED_DLT,
+			groupId = "notification-dlt-group"
+			)
+	public void consumePaymentCreatedDLQ(PaymentCreatedEvent event) {
+		log.error("Received Failed Event from DLT: {}",event);;
+	}
+	
 }

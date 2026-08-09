@@ -14,5 +14,7 @@ spring:
     consumer:
       group-id: notification-group
       auto-offest-reset: earliest
-  
-     
+  datasource:
+     url: jdbc:postgresql://localhost:5432/notification_service
+     username: postgres
+     password: 2007
