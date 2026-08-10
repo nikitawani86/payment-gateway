@@ -1,10 +1,22 @@
 package com.example.notification_service.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import javax.management.RuntimeErrorException;
 
 import org.springframework.stereotype.Service;
 
+import com.example.notification_service.domain.FailedEventStatus;
+import com.example.notification_service.entity.FailedEventEntity;
 import com.example.notification_service.events.PaymentCreatedEvent;
+import com.example.notification_service.repository.FailedEventRepository;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 /*
  * @Service : Create an object(bean) of this class and manage it
@@ -12,8 +24,11 @@ import com.example.notification_service.events.PaymentCreatedEvent;
  * why implements NotificationSerivice: Its programming interface and its core object-oriented design principle
  */
 @Service
+@AllArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
-
+	
+	private  final FailedEventRepository repo;
+	private final ObjectMapper mapper;
 	@Override
 	public void sendPaymentSuccessNotification(PaymentCreatedEvent event) {
 		
@@ -35,6 +50,49 @@ public class NotificationServiceImpl implements NotificationService {
 	public void sendEmail(PaymentCreatedEvent event) {
 		// TODO Auto-generated method stub
 		throw new RuntimeException("SMTP Server Down");
+	}
+
+	@Override
+	public void saveFailedEvent(PaymentCreatedEvent event, String errorMessage) {
+		// TODO Auto-generated method stub
+		try {
+			
+		//Convert java object into JSON
+			
+		String payload = mapper.writeValueAsString(event);
+		
+		FailedEventEntity failedEvent = new FailedEventEntity();
+		failedEvent.setPaymentReference(event.getPaymentReference().toString());
+		failedEvent.setPaylaod(payload);
+		failedEvent.setRetryCount(0);
+		failedEvent.setStatus(FailedEventStatus.FAILED);
+		failedEvent.setErrorMessage(errorMessage);
+		failedEvent.setCeratedAt(LocalDateTime.now());
+		failedEvent.setUpdatedAt(LocalDateTime.now());
+		repo.save(failedEvent);
+		
+		}catch(JsonProcessingException e) {
+			throw new RuntimeException("Failed to convert PaymentCreatedEvent to JSON");
+		}
+	}
+
+	@Override
+	public List<FailedEventEntity> getFailedEvents() {
+		// TODO Auto-generated method stub
+		return null;
+		
+	}
+
+	@Override
+	public void markAsSuccess(FailedEventEntity failedEvent) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void incrementRetryCount(FailedEventEntity entity) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	

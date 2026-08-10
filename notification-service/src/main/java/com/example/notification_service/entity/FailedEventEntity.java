@@ -2,6 +2,8 @@ package com.example.notification_service.entity;
 
 import java.time.LocalDateTime;
 
+import com.example.notification_service.domain.FailedEventStatus;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -32,7 +34,7 @@ public class FailedEventEntity {
 	private Integer retryCount;
 	
 	@Enumerated(EnumType.STRING)
-	private String status;
+	private  FailedEventStatus status;
 	
 	private String errorMessage;
 	
