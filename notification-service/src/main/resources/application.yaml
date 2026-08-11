@@ -16,5 +16,9 @@ spring:
       auto-offest-reset: earliest
   datasource:
      url: jdbc:postgresql://localhost:5432/notification_service
-     username: postgres
-     password: 2007
+     username: ${DB_USERNAME}
+     password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
