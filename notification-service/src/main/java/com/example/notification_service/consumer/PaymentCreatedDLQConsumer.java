@@ -3,6 +3,7 @@ package com.example.notification_service.consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 
 import com.example.notification_service.events.PaymentCreatedEvent;
@@ -23,9 +24,12 @@ public class PaymentCreatedDLQConsumer {
 			topics = KafkaTopics.PAYMENT_CREATED_DLT,
 			groupId = "notification-dlt-group"
 			)
-	public void consumeFailedEvent(PaymentCreatedEvent event) {
+	public void consumeFailedEvent(PaymentCreatedEvent event, Acknowledgment acknowledgment) {
 		log.error("Received Failed Event from DLT:{}",event);
 		service.saveFailedEvent(event, "Notification Processing Failed.");
+		
+		acknowledgment.acknowledge();
+		log.info("DLT Event acknowledged : {}",event.getPaymentReference());
 		
 	}
 ;}

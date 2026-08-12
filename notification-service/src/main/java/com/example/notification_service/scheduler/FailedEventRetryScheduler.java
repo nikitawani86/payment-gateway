@@ -27,15 +27,33 @@ public class FailedEventRetryScheduler {
 	private final FailedEventRepository repo;
 	private final ObjectMapper objectMapper;
 	private final KafkaTemplate<String, PaymentCreatedEvent> kafkaTemplate;
-	
+	private static final int MAX_RETRIES = 5;
 	@Scheduled(fixedDelay = 30000)
 	public void retryFailedEvents() {
+		
+		
+		
 		log.info("Checking for failed Events");
 		
+		
+		
 		List<FailedEventEntity> failedEvents = repo.findByStatus(FailedEventStatus.FAILED);
-		log.info("Found {} failed Events ",failedEvents);
+		log.info("Found {} failed Events ",failedEvents.size());
 		
 		for(FailedEventEntity entity : failedEvents) {
+			
+			//Safety Check before retry
+			if(entity.getRetryCount() >= MAX_RETRIES) {
+				entity.setStatus(FailedEventStatus.PERMANENTLY_FAILED);
+				entity.setUpdatedAt(LocalDateTime.now());
+				repo.save(entity);
+				
+				log.error("Maximum Retry limit reached. Event Marked permanetly failed: {}",entity.getPaymentReference());
+				
+				continue;
+			}
+			
+			
 			try {
 				PaymentCreatedEvent event = objectMapper.readValue(entity.getPaylaod(), PaymentCreatedEvent.class);
 				log.info("Reprocessing failed Events: {}",event.getPaymentReference());
@@ -55,14 +73,23 @@ public class FailedEventRetryScheduler {
 				
 				
 			}catch(Exception e) {
-				//Retry attemp failed
-				entity.setRetryCount(entity.getRetryCount()+1);
-				entity.setStatus(FailedEventStatus.FAILED);
+				//Retry attetmp failed
+				int retryCount = entity.getRetryCount()+1;
+				entity.setRetryCount(retryCount);
+				
 				entity.setErrorMessage(e.getMessage());
 				entity.setUpdatedAt(LocalDateTime.now());
+				if(retryCount >= MAX_RETRIES) {
+					entity.setStatus(FailedEventStatus.PERMANENTLY_FAILED);
+					log.error("Maximum retries reached for event: {}",entity.getPaymentReference());
+				}
+				else {
+					entity.setStatus(FailedEventStatus.FAILED);
+					log.warn("Retry {} failed for event: {}",retryCount,entity.getPaymentReference());
+				}
 				repo.save(entity);
 				
-				log.error("Failed to reprocess event: {}",entity.getId());
+				
 				
 				
 			}

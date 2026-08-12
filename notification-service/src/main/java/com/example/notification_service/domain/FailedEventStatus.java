@@ -4,6 +4,7 @@ public enum FailedEventStatus {
 	
 	FAILED,
 	RETRYING,
-	SUCCESS
+	SUCCESS,
+	PERMANENTLY_FAILED
 
 }

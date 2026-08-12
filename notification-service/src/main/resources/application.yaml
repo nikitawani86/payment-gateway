@@ -1,11 +1,5 @@
 server:
-  port: 8083
-logging:
-  level:
-   root: INFO
-   
-  file: 
-   name: logs/notification-service.log
+  port: 8083 
 spring:
   application:
     name: notification-service
