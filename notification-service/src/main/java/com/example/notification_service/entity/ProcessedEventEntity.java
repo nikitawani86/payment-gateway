@@ -29,6 +29,6 @@ public class ProcessedEventEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	private UUID eventId;
-	private LocalDateTime procesedAt;
+	private LocalDateTime processedAt;
 
 }
