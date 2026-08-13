@@ -19,6 +19,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @Builder
 public class PaymentCreatedEvent {
+	
+	private UUID eventId;
 	private UUID paymentReference;
 	
 	private UUID merchantReference;

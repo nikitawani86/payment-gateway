@@ -65,6 +65,7 @@ public class PaymentServiceImpl implements PaymentService {
 		PaymentEntity paymentEntity = repo.save(payment);
 		
 		PaymentCreatedEvent event = PaymentCreatedEvent.builder()
+				.eventId(UUID.randomUUID())
 				.paymentReference(paymentEntity.getPaymentReference())
 				.merchantReference(paymentEntity.getMerchantReference())
 				.amount(paymentEntity.getAmount())

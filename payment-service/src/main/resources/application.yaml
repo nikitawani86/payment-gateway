@@ -18,6 +18,9 @@ spring:
         format-sql: true
   kafka:
     bootstrap-servers: localhost:9092
+    producer:
+      properties:
+        enable.idempotence: true
 eureka:
   client:
     service-url:

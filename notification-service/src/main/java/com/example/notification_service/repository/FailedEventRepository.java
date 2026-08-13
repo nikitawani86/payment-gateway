@@ -2,6 +2,7 @@ package com.example.notification_service.repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -13,4 +14,6 @@ public interface FailedEventRepository extends JpaRepository<FailedEventEntity, 
 	Optional<FailedEventEntity> findByPaymentReference ( String paymentReference);
 
 	List<FailedEventEntity> findByStatus(FailedEventStatus status);
+	
+	boolean existsByEventId(UUID eventId);
 }
