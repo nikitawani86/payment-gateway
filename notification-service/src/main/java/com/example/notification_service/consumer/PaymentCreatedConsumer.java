@@ -37,21 +37,29 @@ public class PaymentCreatedConsumer {
 			topics = KafkaTopics.PAYMENT_CREATED
 			)
 	public void consume(PaymentCreatedEvent event,Acknowledgment acknowledgment) {
-		log.info("Received Payment Event: {}",event);
+		log.info("========== KAFKA EVENT RECEIVED ==========");
+		log.info("Event ID: {}", event.getEventId());
 		if(repo.existsByEventId(event.getEventId())) {
 			log.info("Event already processed: {}",event.getEventId());
 			acknowledgment.acknowledge();
 			return;
 			
 		}
+		log.info("========== NEW EVENT ==========");
+		log.info("Processing event: {}", event.getEventId());
+
 		
 		notificationService.sendEmail(event); 
+		
+		log.info("Email successfully processed for event: {}", event.getEventId());
+
 		ProcessedEventEntity processed = new ProcessedEventEntity();
 		processed.setEventId(event.getEventId());
 		processed.setProcessedAt(LocalDateTime.now());
 		repo.save(processed);
 		
-		
+		log.info("Event {} saved as processed", event.getEventId());
+
 		acknowledgment.acknowledge();
 		
 		log.info("Offset Committed Sucessfully");

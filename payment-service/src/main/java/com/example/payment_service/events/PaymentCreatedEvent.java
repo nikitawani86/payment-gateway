@@ -23,6 +23,7 @@ public class PaymentCreatedEvent {
 	private UUID eventId;
 	private UUID paymentReference;
 	
+	
 	private UUID merchantReference;
 	
 	private BigDecimal amount;
