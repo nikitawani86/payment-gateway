@@ -15,5 +15,6 @@ public interface FailedEventRepository extends JpaRepository<FailedEventEntity, 
 
 	List<FailedEventEntity> findByStatus(FailedEventStatus status);
 	
+	Optional<FailedEventEntity> findByEventId(UUID eventId);
 	
 }

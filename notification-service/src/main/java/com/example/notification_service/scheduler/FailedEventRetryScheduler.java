@@ -64,7 +64,7 @@ public class FailedEventRetryScheduler {
 				//kafka accepted the message
 				entity.setRetryCount(entity.getRetryCount()+1);
 				
-				entity.setStatus(FailedEventStatus.SUCCESS);
+				entity.setStatus(FailedEventStatus.RETRYING);
 				entity.setUpdatedAt(LocalDateTime.now());
 				repo.save(entity);
 				

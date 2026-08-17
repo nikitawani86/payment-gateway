@@ -1,13 +1,29 @@
+server:
+  port: 8084
+
 spring:
   application:
     name: auth-service
-  
+
   datasource:
-   url: jdbc:postgresql://localhost:5432/auth_db
-   username: ${DB_USERNAME}
-   password: ${DB_PASSWORD}
-   
-   jpa:
+    url: jdbc:postgresql://localhost:5432/authenticationservice
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
     hibernate:
-     ddl-auto: update
-     show-sql: true
+      ddl-auto: update
+    show-sql: true
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka
+
+jwt:
+  secret: "7f9a2c1e8b4d6a3f9c2e7b1d5a8f4c6e9d2b7a5c1f8e3d6b"
+  expiration: 3600000
