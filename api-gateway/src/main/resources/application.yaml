@@ -1,6 +1,21 @@
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+     routes:
+        - id:  auth-service
+          uri: lb://auth-service
+          predicates:
+            -Path=/auth/**	
+        - id:  payment-service
+          uri: lb://payment-service
+          predicate:
+            -Path=/v1/paymentss/**
+        - id: merchant-service
+          uri: lb://merchant-service
+          predicates:
+           -Path=/v1/merchants/** 
 server:
   port: 8080
 eureka:

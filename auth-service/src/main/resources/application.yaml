@@ -22,7 +22,7 @@ logging:
 eureka:
   client:
     service-url:
-      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka
+      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka}
 
 jwt:
   secret: "7f9a2c1e8b4d6a3f9c2e7b1d5a8f4c6e9d2b7a5c1f8e3d6b"
