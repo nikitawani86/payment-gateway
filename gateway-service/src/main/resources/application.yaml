@@ -1,3 +1,36 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: gateway-service
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/auth/**
+
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/v1/payments/**
+
+            - id: merchant-service
+              uri: lb://merchant-service
+              predicates:
+                - Path=/v1/merchants/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
