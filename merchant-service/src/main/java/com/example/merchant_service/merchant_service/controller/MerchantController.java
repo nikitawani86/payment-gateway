@@ -24,7 +24,6 @@ import com.example.merchant_service.merchant_service.dto.MerchantResponse;
 import com.example.merchant_service.merchant_service.dto.UpdateMerchantRequest;
 import com.example.merchant_service.merchant_service.service.MerchantService;
 
-import jakarta.validation.ReportAsSingleViolation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
