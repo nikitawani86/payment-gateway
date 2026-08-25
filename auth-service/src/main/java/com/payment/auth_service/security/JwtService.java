@@ -24,12 +24,13 @@ public class JwtService {
 	private long expiration;
 	
     //Generate Toekn
-	public String generateToken(String email) {
+	public String generateToken(String email, String role) {
 		
 		Key key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
 		
 		return Jwts.builder()
 				.subject(email)
+				.claim("role", role)
 				.issuedAt(new java.util.Date())
 				.expiration(new java.util.Date(System.currentTimeMillis() + expiration))
 				.signWith(key)
@@ -45,6 +46,8 @@ public class JwtService {
 			.getSubject();
 			
 		}
+		
+		
 		
 		private SecretKey getSigningKey() {
 			return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));

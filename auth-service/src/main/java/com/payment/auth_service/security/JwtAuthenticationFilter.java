@@ -38,6 +38,8 @@ public class JwtAuthenticationFilter  extends OncePerRequestFilter{
 		try {
 		String username = jwtservice.extractUserName(token);
 		
+		
+		
 		 UserDetails userDetails = userDetailService.loadUserByUsername(username);
 		
 		 UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());

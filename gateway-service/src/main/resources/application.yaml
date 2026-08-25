@@ -19,12 +19,12 @@ spring:
             - id: payment-service
               uri: lb://payment-service
               predicates:
-                - Path=/v1/payments/**
+                - Path=/api/v1/payments/**
 
             - id: merchant-service
               uri: lb://merchant-service
               predicates:
-                - Path=/v1/merchants/**
+                - Path=/api/v1/merchants/**
 
 eureka:
   client:
@@ -33,6 +33,6 @@ eureka:
 
 logging:
   level:
-    org.springframework.cloud.gateway: DEBUG	
+    root: DEBUG	
 jwt:
   secret: "7f9a2c1e8b4d6a3f9c2e7b1d5a8f4c6e9d2b7a5c1f8e3d6b"

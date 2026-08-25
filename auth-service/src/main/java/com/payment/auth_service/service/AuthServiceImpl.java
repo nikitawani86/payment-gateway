@@ -2,6 +2,7 @@ package com.payment.auth_service.service;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,6 @@ import com.payment.auth_service.repository.UserRepository;
 import com.payment.auth_service.security.JwtService;
 
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 @Service
 @AllArgsConstructor
@@ -45,11 +45,16 @@ public class AuthServiceImpl  implements AuthService{
 	@Override
 	public AuthResponse login(LoginRequest request) {
 		// TODO Auto-generated method stub
-		authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()
-						)
-				);
-		String token = jwtService.generateToken(request.getEmail());
+		Authentication  authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+		
+		
+		String role = authentication.getAuthorities()
+					.iterator()
+					.next()
+					.getAuthority()
+					.replace("ROLE", "");
+		
+		String token = jwtService.generateToken(request.getEmail(), role);
 		return new AuthResponse(token);
 	}
 	

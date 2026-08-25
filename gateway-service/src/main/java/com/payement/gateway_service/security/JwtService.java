@@ -45,4 +45,16 @@ public class JwtService {
 		}
 		
 	}
+	
+	
+	public String extractRole(String token) {
+		return Jwts.parser()
+			   .verifyWith(getSigingKey())
+			   .build()
+			  .parseSignedClaims(token)
+			  .getPayload()    // gets the JWT Payload 
+			  .get("role",String.class);  //get the role and return it as string
+			  
+	}
+	
 }
