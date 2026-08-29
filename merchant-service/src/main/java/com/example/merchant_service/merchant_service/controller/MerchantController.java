@@ -37,6 +37,7 @@ public class MerchantController {
 	
 	//Create Merchant API
 	@PostMapping
+	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<ApiResponse<MerchantResponse>> createMerchant(@RequestBody @Valid CreateMerchantRequest request){
 		MerchantResponse response = merchantService.createMerchant(request);
 		 ApiResponse<MerchantResponse> apiresponse = 
@@ -70,6 +71,7 @@ public class MerchantController {
 	}
 	
 	//Update the Merchant
+	@PreAuthorize("hasRole('MERCHANT')")
 	@PutMapping("{merchantReference}")
 	public ResponseEntity<ApiResponse<MerchantResponse>> updateMerchant(@PathVariable UUID merchantReference, @Valid @RequestBody UpdateMerchantRequest request ){
 		
@@ -88,6 +90,7 @@ public class MerchantController {
 	}
 	
 	//Delete the MerchantS
+	@PreAuthorize("hasRole('ADMIN')")
 	@DeleteMapping("{merchantReference}")
 	public ResponseEntity<ApiResponse<MerchantResponse>> deleteMerchant(@PathVariable UUID merchantReference){
 		MerchantResponse response = merchantService.deleteMerchant(merchantReference);
@@ -104,6 +107,7 @@ public class MerchantController {
 	}
 	
 	//Get all Merchants
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
 	public ResponseEntity<ApiResponse<Page<MerchantResponse>>> getAllMerchants(
 			

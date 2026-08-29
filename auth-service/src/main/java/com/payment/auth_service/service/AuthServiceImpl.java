@@ -52,7 +52,7 @@ public class AuthServiceImpl  implements AuthService{
 					.iterator()
 					.next()
 					.getAuthority()
-					.replace("ROLE", "");
+					.replace("ROLE_", "");
 		
 		String token = jwtService.generateToken(request.getEmail(), role);
 		return new AuthResponse(token);
