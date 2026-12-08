@@ -19,4 +19,6 @@ public interface MerchantRepository  extends JpaRepository<MerchantEntity, Long>
 	boolean existsByEmailAndMerchantReferenceNot(String email,UUID merchantReference);
 	
 	Page<MerchantEntity> findByStatus (MerchantStatus status,Pageable pageable);
+	
+	Optional<MerchantEntity> findByMerchantReferenceAndEmail(UUID merchantReference, String email);
 }
