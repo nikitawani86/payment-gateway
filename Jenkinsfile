@@ -2,11 +2,12 @@ pipeline{
 	agent any 
 	
 	stages {
+		stage('checkout'){
 		steps{
 			checkout scm
 		}
-		
-	}
+		}
+	
 	
 	stage('Build Auth Service'){
 	 steps{
@@ -48,7 +49,7 @@ pipeline{
 		}
 		}
 	}
-	
+	}
 	
 	post{
 	success {
